@@ -1285,3 +1285,69 @@ html .legal-page .legal-header { position: sticky; }
   .legal-main { padding-top: 0; }
   .legal-layout { display: block; }
 }
+
+/* The light palette keeps the portfolio's green accents on a paper surface. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: oklch(97% .012 133);
+  --surface: oklch(94% .021 139);
+  --surface-2: oklch(90% .03 143);
+  --ink: oklch(23% .027 151);
+  --muted: oklch(41% .026 151);
+  --line: oklch(78% .033 145);
+  --accent: oklch(40% .103 149);
+  --cyan: oklch(44% .078 165);
+}
+[data-theme="light"] :is(.contact, .personal-travel, .language-level) { background: var(--surface); }
+[data-theme="light"] .contact-grid { border-color: var(--line); }
+[data-theme="light"] #contact-form :is(input, textarea)::placeholder { color: var(--muted); }
+[data-theme="light"] :is(.button.primary, .project-detail-actions > a[data-project-contact]):hover {
+  background: oklch(33% .082 149);
+}
+[data-theme="light"] .header nav::before { color: oklch(59% .075 151 / .14); }
+[data-theme="light"] .intro-scene:nth-child(3) { --intro-object: oklch(42% .085 150); }
+
+.theme-toggle {
+  order: 3;
+  position: relative;
+  z-index: 43;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  margin-inline-start: auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:not([hidden]) + .header-cv { margin-inline-start: 0; }
+.theme-toggle:hover { color: var(--accent); border-color: currentColor; }
+.theme-disc {
+  width: 19px;
+  height: 19px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  transform: rotate(-35deg);
+  transition: transform 450ms var(--ease);
+}
+.theme-toggle[aria-pressed="true"] .theme-disc { transform: rotate(145deg); }
+.legal-header .legal-back { margin-inline-start: auto; }
+.legal-header .theme-toggle { margin-inline-start: 0; }
+
+:root.theme-reveal::view-transition-group(root),
+:root.theme-reveal::view-transition-old(root),
+:root.theme-reveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root.theme-reveal::view-transition { pointer-events: none; }
+
+@media (max-width: 430px) {
+  .header-inner:has(.theme-toggle:not([hidden])) { gap: 8px; }
+  .header-inner:has(.theme-toggle:not([hidden])) .menu { min-width: 44px; padding-inline: 5px; }
+  .header-inner:has(.theme-toggle:not([hidden])) .menu-word { display: none; }
+}

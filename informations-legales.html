@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101512">
@@ -10,16 +10,18 @@
   <title>Mentions légales & confidentialité · Julien Fretille</title>
   <link rel="canonical" href="https://vitoff22.github.io/informations-legales.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261103-intro-fast">
+  <script src="theme.js?v=20261202"></script>
+  <link rel="stylesheet" href="style.css?v=20261202-theme">
 </head>
 <body class="legal-page">
   <a class="skip" href="#legal-main">Aller au contenu</a>
   <header class="header legal-header"><div class="header-inner">
     <a class="logo" href="index.html#accueil" aria-label="Julien Fretille, retour au portfolio">jf<span aria-hidden="true">✳</span></a>
     <a class="legal-back" href="index.html#contact">Retour au portfolio <span aria-hidden="true">↗</span></a>
+    <button class="theme-toggle" type="button" aria-label="Mode clair" aria-pressed="false" hidden><span class="theme-disc" aria-hidden="true"></span></button>
   </div></header>
   <main class="legal-main wrap" id="legal-main">
-    <div class="legal-intro"><p class="section-index">JULIEN FRETILLE · PORTFOLIO PERSONNEL</p><h1>Les informations<br><span class="accent">en toute clarté.</span></h1><p>Édition du site, utilisation de vos données et fonctionnement du stockage local.</p><p class="legal-updated">Mise à jour le <time datetime="2026-11-03">3 novembre 2026</time></p></div>
+    <div class="legal-intro"><p class="section-index">JULIEN FRETILLE · PORTFOLIO PERSONNEL</p><h1>Les informations<br><span class="accent">en toute clarté.</span></h1><p>Édition du site, utilisation de vos données et fonctionnement du stockage local.</p><p class="legal-updated">Mise à jour le <time datetime="2026-12-02">2 décembre 2026</time></p></div>
     <div class="legal-layout">
       <nav class="legal-toc" aria-label="Sommaire des informations légales"><a href="#mentions-legales">01 <span>Mentions légales</span></a><a href="#confidentialite">02 <span>Confidentialité</span></a><a href="#cookies">03 <span>Cookies & stockage</span></a><a href="#contenus">04 <span>Contenus & liens</span></a></nav>
       <div class="legal-content">
@@ -53,7 +55,8 @@
         <section id="cookies" aria-labelledby="storage-title"><p class="legal-number">03</p><h2 id="storage-title">Cookies & stockage local</h2>
           <p>Le code de ce portfolio ne dépose aucun cookie publicitaire et n’intègre aucun outil de mesure d’audience. Les polices, illustrations et fichiers du site sont hébergés avec le portfolio, sans chargement de police ni de média intégré depuis un service tiers.</p>
           <dl class="legal-facts"><div><dt>Information conservée</dt><dd><code>portfolio:intro-seen</code>, avec la valeur <code>1</code>, dans le stockage de session de l’onglet (<code>sessionStorage</code>).</dd></div><div><dt>Utilité</dt><dd>Éviter de rejouer l’animation d’introduction pendant la même session de navigation. Cette valeur ne contient aucun identifiant personnel ni contenu du formulaire et n’est pas transmise à un serveur.</dd></div><div><dt>Durée</dt><dd>La session de l’onglet, gérée par votre navigateur. Une restauration de session peut également restaurer cette information.</dd></div></dl>
-          <p>Ce stockage est utilisé uniquement pour cette fonction d’interface. Aucun bandeau de consentement publicitaire n’est affiché. Si le stockage est bloqué par votre navigateur, l’introduction est simplement ignorée et le portfolio reste consultable.</p>
+          <p>Si vous changez de thème, le navigateur conserve votre choix clair ou sombre dans le stockage local (<code>localStorage</code>, clé <code>portfolio:theme</code>) pour les prochaines visites. Cette préférence reste sur votre appareil jusqu’à sa suppression dans les réglages du navigateur.</p>
+          <p>Ces données servent uniquement au fonctionnement de l’interface. Aucun bandeau de consentement publicitaire n’est affiché. Si le stockage est bloqué par votre navigateur, l’introduction est simplement ignorée et le portfolio reste consultable.</p>
           <p>Les boutons « Copier » écrivent uniquement l’adresse e-mail ou le lien du projet dans le presse-papiers après votre clic. Ils ne lisent pas son contenu. Vous pouvez aussi mettre les animations en pause ; la préférence de réduction des mouvements de votre navigateur est respectée.</p>
         </section>
 
