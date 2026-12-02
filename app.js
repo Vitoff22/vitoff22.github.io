@@ -1,9 +1,9 @@
 'use strict';
 
 const DOMAINS = {
-  systemes: { number:'01', title:'Faire fonctionner les systèmes.', text:'Windows Server, Linux et virtualisation : les bases de mon parcours.' },
-  reseaux: { number:'02', title:'Relier les environnements.', text:'Cisco, DNS, DHCP et VLAN : des technologies présentes dans ma formation et mes projets.' },
-  cyber: { number:'03', title:'Comprendre pour mieux protéger.', text:'Mon stage d’observation auprès du RSSI de Storengy a renforcé mon intérêt pour la sécurité des infrastructures.' }
+  systemes: { number:'01', title:'Faire fonctionner les systèmes.', text:'Windows Server, Linux et virtualisation : les bases de mon parcours.', href:'#competences', link:'Voir les compétences' },
+  reseaux: { number:'02', title:'Relier les environnements.', text:'Cisco, DNS, DHCP et VLAN : des technologies présentes dans ma formation et mes projets.', href:'#projet-vinci-indus', link:'Explorer VINCI-INDUS' },
+  cyber: { number:'03', title:'Comprendre pour mieux protéger.', text:'Mon stage d’observation auprès du RSSI de Storengy a renforcé mon intérêt pour la sécurité des infrastructures.', href:'#experience-title', link:'Voir les stages' }
 };
 const EMAIL = 'julien.fretille@gmail.com';
 const $ = (s, root=document) => root.querySelector(s);
@@ -68,7 +68,7 @@ document.addEventListener('keydown', e => {
   }
 });
 document.addEventListener('click', e => { if(!header.contains(e.target)) closeMenu(); });
-window.matchMedia('(min-width:761px)').addEventListener('change', e => { if(e.matches) closeMenu(); });
+window.matchMedia('(min-width:1100px)').addEventListener('change', e => { if(e.matches) closeMenu(); });
 
 } // Navigation is optional; the rest of the page initializes independently.
 
@@ -121,8 +121,11 @@ function navigateProject(id) {
   if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
   syncProjectRoute({focus:true,scroll:true});
 }
-$$('a[href^="#projet-"]').forEach(link => link.addEventListener('click',e => {
-  e.preventDefault(); navigateProject(link.hash.slice(1));
+$$('a[href^="#projet-"], #domain-link').forEach(link => link.addEventListener('click',e => {
+  if(link.hash.startsWith('#projet-')) {
+    e.preventDefault();
+    navigateProject(link.hash.slice(1));
+  }
 }));
 projectDetails.forEach(detail => $('summary',detail).addEventListener('click',e => {
   e.preventDefault();
@@ -156,26 +159,47 @@ $$('[data-project-contact]').forEach(link => link.addEventListener('click',()=>{
   requestAnimationFrame(()=>$('#sender').focus({preventScroll:true}));
 }));
 
-/* A decorative desktop preview. Original illustrations stay in each HTML sheet.
-   Pointer and keyboard share the same preview; touching a row opens its sheet. */
+/* Project previews share the illustrations and routes of the project sheets. */
 const preview=$('.project-preview'), previewStage=$('.project-preview-stage');
 if(preview && previewStage) {
+  const previewLink=$('.preview-link',preview);
+  const previewButtons=$$('[data-preview-step]',preview);
   let previewed=null;
   function showProjectPreview(card) {
-    if(!card || card===previewed || card.hidden) return;
-    const art=$('.project-art',card), detail=$('.project-details',card);
+    if(!card || card.hidden) return;
+    const visibleCards=projectCards.filter(item=>!item.hidden);
+    $('.preview-index',preview).textContent=String(visibleCards.indexOf(card)+1).padStart(2,'0')+' / '+String(visibleCards.length).padStart(2,'0');
+    previewButtons.forEach(button=>button.disabled=visibleCards.length<2);
+    if(card===previewed) return;
+    const detail=$('.project-details',card);
+    const art=detail && $('.project-art',detail);
     if(!art || !detail) return;
     previewed=card;
     const clone=art.cloneNode(true);
     clone.setAttribute('aria-hidden','true');
     previewStage.replaceChildren(clone);
     $('.preview-title',preview).textContent=detail.dataset.projectTitle;
-    $('.preview-index',preview).textContent=String(projectCards.indexOf(card)+1).padStart(2,'0')+' / '+String(projectCards.length).padStart(2,'0');
+    previewLink.href='#'+detail.id;
+    previewLink.setAttribute('aria-label','Ouvrir la fiche de '+detail.dataset.projectTitle);
     projectCards.forEach(item=>item.classList.toggle('previewing',item===card));
     previewStage.classList.remove('preview-change');
     if(!paused) requestAnimationFrame(()=>previewStage.classList.add('preview-change'));
   }
+  previewButtons.forEach(button=>button.addEventListener('click',()=>{
+    const visibleCards=projectCards.filter(card=>!card.hidden);
+    if(visibleCards.length<2) return;
+    const next=(visibleCards.indexOf(previewed)+Number(button.dataset.previewStep)+visibleCards.length)%visibleCards.length;
+    showProjectPreview(visibleCards[next]);
+    $('.preview-status',preview).textContent='Aperçu de '+$('.preview-title',preview).textContent;
+  }));
   projectCards.forEach(card=>{
+    const art=$('.project-detail-body > .project-art',card);
+    if(art) {
+      const illustration=art.cloneNode(true);
+      illustration.classList.add('project-thumbnail');
+      illustration.setAttribute('aria-hidden','true');
+      $('.project-open',card).prepend(illustration);
+    }
     card.addEventListener('pointerenter',()=>showProjectPreview(card));
     card.addEventListener('focusin',()=>showProjectPreview(card));
     card.addEventListener('projectpreview',()=>showProjectPreview(card));
@@ -229,6 +253,7 @@ let scrollFrame=0, activeSection='';
 function updateCurrentSection() {
   scrollFrame=0;
   const active=sections.filter(section => section.getBoundingClientRect().top<=160).at(-1)||sections[0];
+  if(!active) return;
   if(active.id===activeSection) return;
   activeSection=active.id;
   sectionLinks.forEach(link => {
@@ -297,6 +322,9 @@ $$('[data-domain]').forEach(button=>button.addEventListener('click',()=>{
   $('.domain-number').textContent=item.number;
   $('#domain-title').textContent=item.title;
   $('#domain-text').textContent=item.text;
+  const link=$('#domain-link');
+  link.href=item.href;
+  link.firstChild.nodeValue=item.link+' ';
   network?.setDomain(key);
 }));
 function updateMotion() {

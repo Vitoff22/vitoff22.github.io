@@ -18,7 +18,9 @@ const controllerSource = source.slice(start);
 // Small declaration reader for this CSS region only; not a CSS layout engine.
 const introCssStart=css.indexOf('/* One entrance sequence,');
 assert.ok(introCssStart>=0,'Actual entrance CSS region found');
-const introCss=css.slice(introCssStart).replace(/\/\*[\s\S]*?\*\//g,'');
+const introCssEnd=css.indexOf('/* CV final:',introCssStart);
+assert.ok(introCssEnd>introCssStart,'End of entrance CSS region found');
+const introCss=css.slice(introCssStart,introCssEnd).replace(/\/\*[\s\S]*?\*\//g,'');
 const cssRules=[...introCss.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(match=>({selectors:match[1].trim().split(',').map(selector=>selector.trim()),body:match[2]}));
 function declarations(selector) {
   const properties={};
